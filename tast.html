@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product CRUD App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        button {
+            margin: 4px;
+            padding: 6px 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Product CRUD Operations</h3>
+
+<button onclick="showProducts()">Show Products</button>
+<button onclick="createProduct()">Create Product</button>
+<button onclick="editProduct()">Edit Product</button>
+<button onclick="removeProduct()">Remove Product</button>
+
+<ul id="productOutput"></ul>
+
+<script>
+    // Product JSON data
+    const productJson = `[
+        {"name":"Laptop","cost":60000},
+        {"name":"Mouse","cost":500},
+        {"name":"Keyboard","cost":700},
+        {"name":"Speaker","cost":5000}
+    ]`;
+
+    let productArray = JSON.parse(productJson);
+    const list = document.getElementById("productOutput");
+
+    // READ
+    function showProducts() {
+        list.innerHTML = "";
+        productArray.forEach((prod, i) => {
+            const li = document.createElement("li");
+            li.textContent = `Product ID: ${i} | ${prod.name} - ₹${prod.cost}`;
+            list.appendChild(li);
+        });
+    }
+
+    // CREATE
+    function createProduct() {
+        const name = prompt("Enter product name");
+        const cost = prompt("Enter product cost");
+
+        if (name && cost) {
+            productArray.push({ name, cost: Number(cost) });
+            alert("Product Added Successfully");
+            showProducts();
+        }
+    }
+
+    // UPDATE
+    function editProduct() {
+        const id = prompt("Enter product ID to update");
+        const newCost = prompt("Enter updated price");
+
+        if (productArray[id]) {
+            productArray[id].cost = Number(newCost);
+            alert("Product Updated");
+            showProducts();
+        } else {
+            alert("Invalid Product ID");
+        }
+    }
+
+    // DELETE
+    function removeProduct() {
+        const id = prompt("Enter product ID to delete");
+
+        if (productArray[id]) {
+            productArray.splice(id, 1);
+            alert("Product Deleted");
+            showProducts();
+        } else {
+            alert("Invalid Product ID");
+        }
+    }
+</script>
+
+</body>
+</html>

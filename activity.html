@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Calculator</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 50px auto; padding: 20px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        #result { background: #f8f9fa; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Monthly Salary Calculator</h2>
+    
+    <input type="text" id="name" placeholder="Employee Name" required>
+    <input type="number" id="totalDays" placeholder="Total working days in month" required>
+    <input type="number" id="workedDays" placeholder="Actual working days" required>
+    <input type="number" id="basicPay" placeholder="Basic pay per day (₹)" step="0.01" required>
+    <input type="number" id="bonus" placeholder="Bonus amount (₹)" step="0.01" required>
+    
+    <button onclick="calculateSalary()">Calculate Salary</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function calculateSalary() {
+            // Get inputs
+            const name = document.getElementById('name').value;
+            const totalDays = parseFloat(document.getElementById('totalDays').value);
+            const workedDays = parseFloat(document.getElementById('workedDays').value);
+            const basicPayPerDay = parseFloat(document.getElementById('basicPay').value);
+            const bonus = parseFloat(document.getElementById('bonus').value);
+            
+            // a) Calculate gross salary
+            const basicSalary = basicPayPerDay * workedDays;
+            const grossSalary = basicSalary + bonus;
+            
+            // b) Apply tax deduction (simple slabs: 0% <50k, 10% 50k-1L, 20% >1L)
+            let tax = 0;
+            if (grossSalary < 50000) {
+                tax = 0;
+            } else if (grossSalary < 100000) {
+                tax = grossSalary * 0.10;
+            } else {
+                tax = grossSalary * 0.20;
+            }
+            
+            // c) Net salary
+            const netSalary = grossSalary - tax;
+            
+            // Display results
+            document.getElementById('result').innerHTML = `
+                <h3>Salary Breakdown - ${name}</h3>
+                <p><strong>Basic Salary:</strong> ₹${basicSalary.toFixed(2)}</p>
+                <p><strong>Gross Salary:</strong> ₹${grossSalary.toFixed(2)}</p>
+                <p><strong>Tax Deduction:</strong> ₹${tax.toFixed(2)}</p>
+                <p><strong>Net Salary:</strong> ₹${netSalary.toFixed(2)}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
